@@ -1,0 +1,143 @@
+{
+  "info": {
+    "_postman_id": "d25446cb-59b3-4bb1-ac5f-8e9329d0e595",
+    "name": "Materias API - Practica Entrevista",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Listar Materias",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/materias",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "materias"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Crear Materia",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Programacion Avanzada\",\n  \"codigo\": \"API900\",\n  \"aula\": \"201A\",\n  \"hora_inicio\": \"09:20 a. m.\",\n  \"hora_fin\": \"11:00 a. m.\",\n  \"turno\": \"matutino\",\n  \"cupo_maximo\": 30,\n  \"esta_activa\": true,\n  \"descripcion\": \"Descripcion valida para crear una materia desde API.\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/materias",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "materias"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Ver Materia",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/materias/{{materia_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "materias",
+            "{{materia_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Actualizar Materia",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Programacion Avanzada\",\n  \"codigo\": \"API900\",\n  \"aula\": \"201A\",\n  \"hora_inicio\": \"09:30\",\n  \"hora_fin\": \"11:30\",\n  \"turno\": \"matutino\",\n  \"cupo_maximo\": 35,\n  \"esta_activa\": true,\n  \"descripcion\": \"Descripcion actualizada de la materia por API.\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/materias/{{materia_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "materias",
+            "{{materia_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Eliminar Materia",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/materias/{{materia_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "materias",
+            "{{materia_id}}"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "materia_id",
+      "value": "1"
+    }
+  ]
+}
